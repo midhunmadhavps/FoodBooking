@@ -60,5 +60,5 @@ GpsTracker/
 server setup
 
 react native 
-in GpsTracker\apps\clientside\mobile> run
-npx create-expo-app@latest . --template blank
+    in GpsTracker\apps\clientside\mobile>npx create-expo-app@latest . --template blank
+    Run - npx expo start
