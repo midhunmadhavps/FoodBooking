@@ -1,0 +1,127 @@
+import { useState } from 'react';
+import './LoginScreen.css';
+
+function PeopleIcon() {
+	return (
+		<svg
+			aria-hidden="true"
+			className="brand-icon"
+			fill="none"
+			viewBox="0 0 24 24"
+		>
+			<circle cx="9" cy="8" r="3.5" />
+			<path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6M16 4.5a3.5 3.5 0 010 7M18 14.5c2.2.6 3.5 2.4 3.5 5.5" />
+		</svg>
+	);
+}
+
+export default function LoginScreen() {
+	const [email, setEmail] = useState('');
+	const [password, setPassword] = useState('');
+	const [rememberMe, setRememberMe] = useState(false);
+	const [message, setMessage] = useState('');
+
+	function handleSubmit(event) {
+		event.preventDefault();
+
+		if (!email.trim() || !password) {
+			setMessage('Enter your email and password to continue.');
+			return;
+		}
+
+		if (!/^\S+@\S+\.\S+$/.test(email.trim())) {
+			setMessage('Enter a valid email address.');
+			return;
+		}
+
+		setMessage('Sign-in is not connected to an account service yet.');
+	}
+
+	return (
+		<main className="login-layout">
+			<aside aria-label="About DJ SOLUTIONS" className="brand-panel">
+				<div className="brand-lockup">
+					<div className="brand-mark">
+						<PeopleIcon />
+					</div>
+					<span className="brand-name">DJ SOLUTIONS</span>
+				</div>
+
+				<div className="brand-copy">
+					<h1>Manage your people, all in one place.</h1>
+					<p>
+						Clients, employees, HR, privileges and managers, organised in a single admin workspace.
+					</p>
+				</div>
+
+				<span className="copyright">© DJ SOLUTIONS</span>
+			</aside>
+
+			<section aria-labelledby="login-title" className="form-panel">
+				<div className="login-card">
+					<h2 id="login-title">Welcome back</h2>
+					<p className="login-intro">Sign in to your admin account</p>
+
+					<form noValidate onSubmit={handleSubmit}>
+						<div className="field-group">
+							<label htmlFor="login-email">Email</label>
+							<input
+								autoComplete="username"
+								id="login-email"
+								name="email"
+								placeholder="name@company.com"
+								type="email"
+								value={email}
+								onChange={(event) => {
+									setEmail(event.target.value);
+									setMessage('');
+								}}
+							/>
+						</div>
+
+						<div className="field-group">
+							<label htmlFor="login-password">Password</label>
+							<input
+								autoComplete="current-password"
+								id="login-password"
+								name="password"
+								placeholder="Enter your password"
+								type="password"
+								value={password}
+								onChange={(event) => {
+									setPassword(event.target.value);
+									setMessage('');
+								}}
+							/>
+						</div>
+
+						<div className="form-options">
+							<label className="remember-option" htmlFor="remember-me">
+								<input
+									checked={rememberMe}
+									id="remember-me"
+									type="checkbox"
+									onChange={(event) => setRememberMe(event.target.checked)}
+								/>
+								<span>Remember me</span>
+							</label>
+							<button
+								className="forgot-link"
+								type="button"
+								onClick={() => setMessage('Password recovery will be available soon.')}
+							>
+								Forgot password?
+							</button>
+						</div>
+
+						{message && <p aria-live="polite" className="form-message">{message}</p>}
+
+						<button className="submit-button" type="submit">
+							Sign in
+						</button>
+					</form>
+				</div>
+			</section>
+		</main>
+	);
+}

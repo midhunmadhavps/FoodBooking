@@ -24,7 +24,7 @@ export default function LoginScreen() {
 										<View style={styles.personBodySide} />
 									</View>
 								</View>
-								<Text style={styles.brandName}>PeopleHub</Text>
+								<Text style={styles.brandName}>DJ SOLUTIONS</Text>
 							</View>
 							<Text style={styles.heroTitle}>Sign in to continue</Text>
 						</View>

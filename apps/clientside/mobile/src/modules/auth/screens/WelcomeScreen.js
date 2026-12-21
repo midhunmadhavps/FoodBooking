@@ -1,6 +1,6 @@
 import { Pressable, SafeAreaView, ScrollView, StyleSheet, Text, View } from 'react-native';
 
-function PeopleHubMark() {
+function BrandMark() {
 	return (
 		<View style={styles.logoTile}>
 			<View style={styles.peopleIcon}>
@@ -21,8 +21,8 @@ export default function WelcomeScreen({ onContinue }) {
 					<View style={styles.topShape} />
 					<View style={styles.sideShape} />
 					<View style={styles.mainContent}>
-						<PeopleHubMark />
-						<Text style={styles.brandName}>PeopleHub</Text>
+						<BrandMark />
+						<Text style={styles.brandName}>DJ SOLUTIONS</Text>
 						<Text style={styles.title}>Welcome to your team workspace</Text>
 						<Text style={styles.description}>
 							Manage clients, employees, HR, privileges and managers from anywhere.

@@ -1,0 +1,10 @@
+{
+  "name": "gps-tracker",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "mobile": "npm --prefix apps/clientside/mobile start",
+    "server": "npm --prefix apps/server run dev",
+    "web": "npm --prefix apps/clientside/web run web"
+  }
+}

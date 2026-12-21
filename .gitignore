@@ -1,1 +1,4 @@
 apps/server/node_modules
+apps/server/.env.local
+apps/clientside/mobile/node_modules
+apps/clientside/web/node_modules
