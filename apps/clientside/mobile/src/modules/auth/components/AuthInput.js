@@ -33,20 +33,20 @@ export default function AuthInput({
 
 const styles = StyleSheet.create({
 	field: {
-		gap: 8,
+		gap: 6,
 	},
 	label: {
-		color: '#283D36',
-		fontSize: 13,
+		color: '#0F172A',
+		fontSize: 14,
 		fontWeight: '700',
 	},
 	input: {
-		height: 54,
+		height: 48,
 		borderWidth: 1,
-		borderColor: '#DFE6DD',
-		borderRadius: 13,
-		paddingHorizontal: 16,
-		color: '#172923',
+		borderColor: '#94A3B8',
+		borderRadius: 10,
+		paddingHorizontal: 14,
+		color: '#0F172A',
 		backgroundColor: '#FFFFFF',
 		fontSize: 15,
 	},

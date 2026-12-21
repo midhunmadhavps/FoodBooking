@@ -1,7 +1,7 @@
-import { KeyboardAvoidingView, Platform, Pressable, SafeAreaView, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { KeyboardAvoidingView, Platform, SafeAreaView, ScrollView, StyleSheet, Text, View } from 'react-native';
 import LoginForm from '../components/LoginForm';
 
-export default function LoginScreen({ onBack }) {
+export default function LoginScreen() {
 	return (
 		<SafeAreaView style={styles.safeArea}>
 			<KeyboardAvoidingView
@@ -13,29 +13,30 @@ export default function LoginScreen({ onBack }) {
 					keyboardShouldPersistTaps="handled"
 					showsVerticalScrollIndicator={false}
 				>
-					<View style={styles.topBar}>
-						<Pressable accessibilityRole="button" style={styles.backButton} onPress={onBack}>
-							<Text style={styles.backArrow}>‹</Text>
-						</Pressable>
-						<View style={styles.brandRow}>
-							<View style={styles.brandMark}>
-								<View style={styles.brandMarkDot} />
+					<View style={styles.screen}>
+						<View style={styles.hero}>
+							<View style={styles.brandRow}>
+								<View style={styles.brandMark}>
+									<View style={styles.peopleIcon}>
+										<View style={styles.personHead} />
+										<View style={styles.personBody} />
+										<View style={styles.personHeadSide} />
+										<View style={styles.personBodySide} />
+									</View>
+								</View>
+								<Text style={styles.brandName}>PeopleHub</Text>
 							</View>
-							<Text style={styles.brandName}>WAYPOINT</Text>
+							<Text style={styles.heroTitle}>Sign in to continue</Text>
 						</View>
-						<View style={styles.topBarSpacer} />
+
+						<View style={styles.body}>
+							<View style={styles.heading}>
+								<Text style={styles.title}>Welcome back</Text>
+								<Text style={styles.subtitle}>Sign in to your admin account</Text>
+							</View>
+							<LoginForm />
+						</View>
 					</View>
-
-					<View style={styles.heading}>
-						<Text style={styles.eyebrow}>WELCOME BACK</Text>
-						<Text style={styles.title}>Good to see{ '\n' }you again.</Text>
-						<Text style={styles.subtitle}>Sign in to pick up right where you left off.</Text>
-					</View>
-
-					<LoginForm />
-
-					<Text style={styles.accessNote}>Need access? Ask your team administrator.</Text>
-					<Text style={styles.footnote}>Your location is always shared on your terms.</Text>
 				</ScrollView>
 			</KeyboardAvoidingView>
 		</SafeAreaView>
@@ -45,102 +46,121 @@ export default function LoginScreen({ onBack }) {
 const styles = StyleSheet.create({
 	safeArea: {
 		flex: 1,
-		backgroundColor: '#F5F7F1',
+		backgroundColor: '#1D4ED8',
 	},
 	keyboardView: {
 		flex: 1,
 	},
 	content: {
 		flexGrow: 1,
-		paddingHorizontal: 24,
-		paddingTop: 9,
-		paddingBottom: 24,
+		backgroundColor: '#FFFFFF',
 	},
-	topBar: {
-		height: 44,
-		flexDirection: 'row',
-		alignItems: 'center',
-		justifyContent: 'space-between',
+	screen: {
+		width: '100%',
+		maxWidth: 430,
+		alignSelf: 'center',
+		flex: 1,
+		backgroundColor: '#FFFFFF',
 	},
-	backButton: {
-		width: 40,
-		height: 40,
-		borderRadius: 13,
-		backgroundColor: '#E8EEE5',
-		justifyContent: 'center',
-		alignItems: 'center',
-	},
-	backArrow: {
-		color: '#264237',
-		fontSize: 31,
-		lineHeight: 34,
-		marginTop: -4,
+	hero: {
+		height: 260,
+		paddingHorizontal: 28,
+		paddingTop: 48,
+		backgroundColor: '#1D4ED8',
+		borderBottomLeftRadius: 32,
+		borderBottomRightRadius: 32,
 	},
 	brandRow: {
 		flexDirection: 'row',
 		alignItems: 'center',
-		gap: 8,
+		gap: 10,
 	},
 	brandMark: {
-		width: 25,
-		height: 25,
-		borderWidth: 2,
-		borderColor: '#24745D',
-		borderRadius: 9,
+		width: 36,
+		height: 36,
+		borderRadius: 10,
+		backgroundColor: '#FFFFFF',
 		alignItems: 'center',
 		justifyContent: 'center',
-		transform: [{ rotate: '45deg' }],
 	},
-	brandMarkDot: {
+	peopleIcon: {
+		width: 21,
+		height: 21,
+		position: 'relative',
+	},
+	personHead: {
+		position: 'absolute',
+		top: 1,
+		left: 3,
 		width: 7,
 		height: 7,
 		borderRadius: 4,
-		backgroundColor: '#E1775C',
+		backgroundColor: '#1D4ED8',
+	},
+	personBody: {
+		position: 'absolute',
+		left: 0,
+		bottom: 1,
+		width: 13,
+		height: 7,
+		borderWidth: 2,
+		borderBottomWidth: 0,
+		borderColor: '#1D4ED8',
+		borderTopLeftRadius: 8,
+		borderTopRightRadius: 8,
+	},
+	personHeadSide: {
+		position: 'absolute',
+		top: 3,
+		right: 0,
+		width: 6,
+		height: 6,
+		borderRadius: 3,
+		backgroundColor: '#1D4ED8',
+	},
+	personBodySide: {
+		position: 'absolute',
+		right: 0,
+		bottom: 1,
+		width: 8,
+		height: 6,
+		borderWidth: 2,
+		borderBottomWidth: 0,
+		borderColor: '#1D4ED8',
+		borderTopLeftRadius: 6,
+		borderTopRightRadius: 6,
 	},
 	brandName: {
-		color: '#214137',
-		fontSize: 11,
-		fontWeight: '800',
-		letterSpacing: 1.3,
+		color: '#FFFFFF',
+		fontSize: 20,
+		fontWeight: '700',
 	},
-	topBarSpacer: {
-		width: 40,
+	heroTitle: {
+		marginTop: 36,
+		color: '#FFFFFF',
+		fontSize: 30,
+		lineHeight: 36,
+		fontWeight: '700',
+	},
+	body: {
+		flex: 1,
+		paddingHorizontal: 28,
+		paddingTop: 32,
+		paddingBottom: 28,
 	},
 	heading: {
-		marginTop: 35,
-		marginBottom: 29,
-	},
-	eyebrow: {
-		color: '#24745D',
-		fontSize: 10,
-		fontWeight: '800',
-		letterSpacing: 1.7,
-		marginBottom: 10,
+		marginBottom: 28,
 	},
 	title: {
-		color: '#17382E',
-		fontSize: 34,
-		lineHeight: 39,
+		color: '#0F172A',
+		fontSize: 28,
+		lineHeight: 34,
 		fontWeight: '700',
 	},
 	subtitle: {
-		color: '#718078',
-		fontSize: 14,
-		lineHeight: 20,
-		marginTop: 10,
-	},
-	accessNote: {
-		color: '#24745D',
-		fontSize: 13,
-		fontWeight: '700',
-		textAlign: 'center',
-		marginTop: 27,
-	},
-	footnote: {
-		color: '#87938C',
-		fontSize: 11,
-		textAlign: 'center',
-		marginTop: 'auto',
-		paddingTop: 16,
+		color: '#475569',
+		fontSize: 15,
+		lineHeight: 21,
+		marginTop: 8,
 	},
 });

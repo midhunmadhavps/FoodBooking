@@ -1,36 +1,13 @@
 import { Pressable, SafeAreaView, ScrollView, StyleSheet, Text, View } from 'react-native';
 
-function MapArtwork() {
+function PeopleHubMark() {
 	return (
-		<View style={styles.mapFrame}>
-			<View style={styles.mapCanvas}>
-				<View style={[styles.road, styles.roadOne]} />
-				<View style={[styles.road, styles.roadTwo]} />
-				<View style={[styles.road, styles.roadThree]} />
-				<View style={[styles.road, styles.roadFour]} />
-				<View style={styles.park} />
-				<View style={styles.route} />
-				<View style={styles.pinOuter}>
-					<View style={styles.pinInner} />
-				</View>
-				<View style={styles.mapLabel}>
-					<View style={styles.liveDot} />
-					<Text style={styles.mapLabelText}>LIVE LOCATION</Text>
-				</View>
-				<View style={styles.locationCard}>
-					<View style={styles.locationIcon}>
-						<View style={styles.locationIconDot} />
-					</View>
-					<View>
-						<Text style={styles.locationTitle}>Your people, in view</Text>
-						<Text style={styles.locationSubtitle}>Updated just now</Text>
-					</View>
-					<View style={styles.cardSignal}>
-						<View style={styles.signalBarShort} />
-						<View style={styles.signalBarMedium} />
-						<View style={styles.signalBarTall} />
-					</View>
-				</View>
+		<View style={styles.logoTile}>
+			<View style={styles.peopleIcon}>
+				<View style={styles.personHead} />
+				<View style={styles.personBody} />
+				<View style={styles.personHeadSide} />
+				<View style={styles.personBodySide} />
 			</View>
 		</View>
 	);
@@ -39,37 +16,34 @@ function MapArtwork() {
 export default function WelcomeScreen({ onContinue }) {
 	return (
 		<SafeAreaView style={styles.safeArea}>
-			<ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
-				<View style={styles.brandRow}>
-					<View style={styles.brandMark}>
-						<View style={styles.brandMarkDot} />
+			<ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
+				<View style={styles.screen}>
+					<View style={styles.topShape} />
+					<View style={styles.sideShape} />
+					<View style={styles.mainContent}>
+						<PeopleHubMark />
+						<Text style={styles.brandName}>PeopleHub</Text>
+						<Text style={styles.title}>Welcome to your team workspace</Text>
+						<Text style={styles.description}>
+							Manage clients, employees, HR, privileges and managers from anywhere.
+						</Text>
 					</View>
-					<Text style={styles.brandName}>WAYPOINT</Text>
-					<Text style={styles.brandCaption}>GPS, made human</Text>
-				</View>
-
-				<MapArtwork />
-
-				<View style={styles.copy}>
-					<Text style={styles.eyebrow}>STAY CLOSE, GO FAR</Text>
-					<Text style={styles.title}>A little more{ '\n' }peace of mind.</Text>
-					<Text style={styles.description}>
-						See the people who matter, know they’re safe, and spend less time wondering.
-					</Text>
-				</View>
-
-				<View style={styles.actions}>
-					<Pressable
-						accessibilityRole="button"
-						style={({ pressed }) => [styles.primaryButton, pressed && styles.pressed]}
-						onPress={onContinue}
-					>
-						<Text style={styles.primaryButtonText}>Get started</Text>
-						<Text style={styles.primaryButtonArrow}>→</Text>
-					</Pressable>
-					<Pressable accessibilityRole="button" style={styles.secondaryButton} onPress={onContinue}>
-						<Text style={styles.secondaryButtonText}>I already have an account</Text>
-					</Pressable>
+					<View style={styles.actions}>
+						<Pressable
+							accessibilityRole="button"
+							style={({ pressed }) => [styles.primaryButton, pressed && styles.pressed]}
+							onPress={onContinue}
+						>
+							<Text style={styles.primaryButtonText}>Get started</Text>
+						</Pressable>
+						<Pressable
+							accessibilityRole="button"
+							style={({ pressed }) => [styles.secondaryButton, pressed && styles.pressed]}
+							onPress={onContinue}
+						>
+							<Text style={styles.secondaryButtonText}>I already have an account</Text>
+						</Pressable>
+					</View>
 				</View>
 			</ScrollView>
 		</SafeAreaView>
@@ -79,276 +53,153 @@ export default function WelcomeScreen({ onContinue }) {
 const styles = StyleSheet.create({
 	safeArea: {
 		flex: 1,
-		backgroundColor: '#102E29',
+		backgroundColor: '#1D4ED8',
 	},
-	content: {
+	scrollContent: {
 		flexGrow: 1,
-		paddingHorizontal: 24,
-		paddingTop: 12,
-		paddingBottom: 20,
-		backgroundColor: '#102E29',
 	},
-	brandRow: {
-		minHeight: 42,
-		flexDirection: 'row',
+	screen: {
+		position: 'relative',
+		width: '100%',
+		maxWidth: 390,
+		minHeight: 844,
+		alignSelf: 'center',
+		flex: 1,
+		backgroundColor: '#1D4ED8',
+		overflow: 'hidden',
+	},
+	topShape: {
+		position: 'absolute',
+		top: -90,
+		right: -90,
+		width: 280,
+		height: 280,
+		borderRadius: 140,
+		backgroundColor: '#2563EB',
+	},
+	sideShape: {
+		position: 'absolute',
+		top: 150,
+		left: -110,
+		width: 220,
+		height: 220,
+		borderRadius: 110,
+		backgroundColor: '#1E40AF',
+	},
+	mainContent: {
+		position: 'relative',
+		flex: 1,
 		alignItems: 'center',
-		marginBottom: 18,
+		paddingHorizontal: 32,
+		paddingTop: 72,
 	},
-	brandMark: {
-		width: 30,
-		height: 30,
-		borderWidth: 2,
-		borderColor: '#C8F07B',
-		borderRadius: 10,
+	logoTile: {
+		width: 96,
+		height: 96,
+		borderRadius: 28,
+		backgroundColor: '#FFFFFF',
 		alignItems: 'center',
 		justifyContent: 'center',
-		transform: [{ rotate: '45deg' }],
-		marginRight: 10,
 	},
-	brandMarkDot: {
-		width: 8,
-		height: 8,
-		borderRadius: 4,
-		backgroundColor: '#C8F07B',
+	peopleIcon: {
+		width: 52,
+		height: 52,
+		position: 'relative',
+	},
+	personHead: {
+		position: 'absolute',
+		top: 4,
+		left: 13,
+		width: 15,
+		height: 15,
+		borderRadius: 8,
+		backgroundColor: '#1D4ED8',
+	},
+	personBody: {
+		position: 'absolute',
+		left: 5,
+		bottom: 2,
+		width: 32,
+		height: 17,
+		borderWidth: 3,
+		borderBottomWidth: 0,
+		borderColor: '#1D4ED8',
+		borderTopLeftRadius: 18,
+		borderTopRightRadius: 18,
+	},
+	personHeadSide: {
+		position: 'absolute',
+		top: 7,
+		right: 4,
+		width: 13,
+		height: 13,
+		borderRadius: 7,
+		backgroundColor: '#1D4ED8',
+	},
+	personBodySide: {
+		position: 'absolute',
+		right: 0,
+		bottom: 2,
+		width: 18,
+		height: 17,
+		borderWidth: 3,
+		borderBottomWidth: 0,
+		borderColor: '#1D4ED8',
+		borderTopLeftRadius: 12,
+		borderTopRightRadius: 12,
 	},
 	brandName: {
+		marginTop: 20,
 		color: '#FFFFFF',
-		fontSize: 13,
-		fontWeight: '800',
-		letterSpacing: 1.6,
-	},
-	brandCaption: {
-		color: '#9BB3A8',
-		fontSize: 11,
-		marginLeft: 'auto',
-	},
-	mapFrame: {
-		height: 242,
-		borderRadius: 24,
-		overflow: 'hidden',
-		borderWidth: 1,
-		borderColor: '#395A4F',
-	},
-	mapCanvas: {
-		flex: 1,
-		overflow: 'hidden',
-		backgroundColor: '#DDE9D7',
-	},
-	road: {
-		position: 'absolute',
-		height: 14,
-		borderRadius: 10,
-		backgroundColor: '#F9F6E9',
-	},
-	roadOne: {
-		width: 360,
-		top: 52,
-		left: -48,
-		transform: [{ rotate: '-22deg' }],
-	},
-	roadTwo: {
-		width: 330,
-		top: 150,
-		left: -38,
-		transform: [{ rotate: '23deg' }],
-	},
-	roadThree: {
-		width: 260,
-		top: 93,
-		right: -80,
-		transform: [{ rotate: '68deg' }],
-	},
-	roadFour: {
-		width: 220,
-		top: 48,
-		left: 60,
-		transform: [{ rotate: '70deg' }],
-	},
-	park: {
-		position: 'absolute',
-		width: 135,
-		height: 95,
-		top: 25,
-		right: 12,
-		borderRadius: 30,
-		backgroundColor: '#B9D7AE',
-		transform: [{ rotate: '-13deg' }],
-	},
-	route: {
-		position: 'absolute',
-		left: '28%',
-		top: '31%',
-		width: '48%',
-		height: '36%',
-		borderTopWidth: 3,
-		borderRightWidth: 3,
-		borderColor: '#E1775C',
-		borderTopRightRadius: 45,
-		transform: [{ rotate: '17deg' }],
-	},
-	pinOuter: {
-		position: 'absolute',
-		left: '53%',
-		top: '36%',
-		width: 45,
-		height: 45,
-		borderRadius: 23,
-		backgroundColor: 'rgba(225, 119, 92, 0.22)',
-		alignItems: 'center',
-		justifyContent: 'center',
-	},
-	pinInner: {
-		width: 17,
-		height: 17,
-		borderRadius: 9,
-		backgroundColor: '#E1775C',
-		borderWidth: 4,
-		borderColor: '#FFFFFF',
-	},
-	mapLabel: {
-		position: 'absolute',
-		top: 14,
-		left: 14,
-		height: 29,
-		paddingHorizontal: 10,
-		borderRadius: 15,
-		backgroundColor: '#FFFFFF',
-		alignItems: 'center',
-		flexDirection: 'row',
-		gap: 6,
-	},
-	liveDot: {
-		width: 7,
-		height: 7,
-		borderRadius: 4,
-		backgroundColor: '#E1775C',
-	},
-	mapLabelText: {
-		color: '#314B3E',
-		fontSize: 9,
-		fontWeight: '800',
-		letterSpacing: 0.8,
-	},
-	locationCard: {
-		position: 'absolute',
-		right: 12,
-		bottom: 12,
-		left: 12,
-		minHeight: 61,
-		paddingHorizontal: 12,
-		borderRadius: 15,
-		backgroundColor: '#FFFFFF',
-		flexDirection: 'row',
-		alignItems: 'center',
-	},
-	locationIcon: {
-		width: 34,
-		height: 34,
-		borderRadius: 12,
-		backgroundColor: '#E9F3E2',
-		alignItems: 'center',
-		justifyContent: 'center',
-		marginRight: 10,
-	},
-	locationIconDot: {
-		width: 11,
-		height: 11,
-		borderRadius: 6,
-		borderWidth: 3,
-		borderColor: '#24745D',
-	},
-	locationTitle: {
-		color: '#1D352D',
-		fontSize: 12,
+		fontSize: 22,
 		fontWeight: '700',
-	},
-	locationSubtitle: {
-		color: '#829087',
-		fontSize: 10,
-		marginTop: 3,
-	},
-	cardSignal: {
-		height: 15,
-		flexDirection: 'row',
-		alignItems: 'flex-end',
-		gap: 2,
-		marginLeft: 'auto',
-		marginRight: 2,
-	},
-	signalBarShort: {
-		width: 3,
-		height: 6,
-		borderRadius: 2,
-		backgroundColor: '#81B498',
-	},
-	signalBarMedium: {
-		width: 3,
-		height: 10,
-		borderRadius: 2,
-		backgroundColor: '#81B498',
-	},
-	signalBarTall: {
-		width: 3,
-		height: 14,
-		borderRadius: 2,
-		backgroundColor: '#24745D',
-	},
-	copy: {
-		paddingTop: 23,
-	},
-	eyebrow: {
-		color: '#C8F07B',
-		fontSize: 10,
-		fontWeight: '800',
-		letterSpacing: 1.8,
-		marginBottom: 10,
 	},
 	title: {
+		marginTop: 120,
+		marginBottom: 16,
 		color: '#FFFFFF',
-		fontSize: 34,
-		lineHeight: 38,
+		fontSize: 36,
+		lineHeight: 41,
 		fontWeight: '700',
+		textAlign: 'center',
 	},
 	description: {
-		color: '#B1C4B9',
-		fontSize: 14,
-		lineHeight: 21,
-		marginTop: 9,
-		maxWidth: 330,
+		maxWidth: 300,
+		color: '#DBEAFE',
+		fontSize: 16,
+		lineHeight: 24,
+		textAlign: 'center',
 	},
 	actions: {
-		gap: 7,
-		marginTop: 'auto',
-		paddingTop: 22,
+		position: 'relative',
+		gap: 12,
+		paddingHorizontal: 28,
+		paddingBottom: 48,
 	},
 	primaryButton: {
-		minHeight: 56,
-		paddingHorizontal: 20,
-		borderRadius: 14,
-		backgroundColor: '#C8F07B',
-		flexDirection: 'row',
+		height: 52,
+		borderRadius: 12,
+		backgroundColor: '#FFFFFF',
 		alignItems: 'center',
 		justifyContent: 'center',
-		gap: 10,
 	},
 	primaryButtonText: {
-		color: '#183A30',
+		color: '#1D4ED8',
 		fontSize: 16,
-		fontWeight: '800',
-	},
-	primaryButtonArrow: {
-		color: '#183A30',
-		fontSize: 20,
-		lineHeight: 22,
+		fontWeight: '600',
 	},
 	secondaryButton: {
-		minHeight: 46,
+		height: 52,
+		borderWidth: 2,
+		borderColor: '#FFFFFF',
+		borderRadius: 12,
+		backgroundColor: 'transparent',
 		alignItems: 'center',
 		justifyContent: 'center',
 	},
 	secondaryButtonText: {
-		color: '#E1EAE3',
-		fontSize: 13,
+		color: '#FFFFFF',
+		fontSize: 16,
 		fontWeight: '600',
 	},
 	pressed: {

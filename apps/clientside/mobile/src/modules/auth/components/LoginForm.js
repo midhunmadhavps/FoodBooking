@@ -5,6 +5,7 @@ import AuthInput from './AuthInput';
 export default function LoginForm() {
 	const [email, setEmail] = useState('');
 	const [password, setPassword] = useState('');
+	const [rememberMe, setRememberMe] = useState(false);
 	const [message, setMessage] = useState('');
 
 	const handleSubmit = () => {
@@ -27,7 +28,7 @@ export default function LoginForm() {
 				autoCapitalize="none"
 				keyboardType="email-address"
 				label="Email address"
-				placeholder="you@example.com"
+				placeholder="name@company.com"
 				textContentType="emailAddress"
 				value={email}
 				onChangeText={(value) => {
@@ -46,13 +47,25 @@ export default function LoginForm() {
 					setMessage('');
 				}}
 			/>
-			<Pressable
-				accessibilityRole="button"
-				style={styles.forgotButton}
-				onPress={() => setMessage('Password recovery will be available soon.')}
-			>
-				<Text style={styles.forgotText}>Forgot password?</Text>
-			</Pressable>
+			<View style={styles.optionsRow}>
+				<Pressable
+					accessibilityRole="checkbox"
+					accessibilityState={{ checked: rememberMe }}
+					style={styles.rememberButton}
+					onPress={() => setRememberMe((checked) => !checked)}
+				>
+					<View style={[styles.checkbox, rememberMe && styles.checkboxChecked]}>
+						{rememberMe ? <Text style={styles.checkmark}>✓</Text> : null}
+					</View>
+					<Text style={styles.rememberText}>Remember me</Text>
+				</Pressable>
+				<Pressable
+					accessibilityRole="button"
+					onPress={() => setMessage('Password recovery will be available soon.')}
+				>
+					<Text style={styles.forgotText}>Forgot password?</Text>
+				</Pressable>
+			</View>
 			{message ? <Text style={styles.message}>{message}</Text> : null}
 			<Pressable
 				accessibilityRole="button"
@@ -60,7 +73,6 @@ export default function LoginForm() {
 				onPress={handleSubmit}
 			>
 				<Text style={styles.submitText}>Sign in</Text>
-				<Text style={styles.submitArrow}>→</Text>
 			</Pressable>
 		</View>
 	);
@@ -68,33 +80,63 @@ export default function LoginForm() {
 
 const styles = StyleSheet.create({
 	form: {
-		gap: 19,
+		gap: 18,
 	},
-	forgotButton: {
-		alignSelf: 'flex-end',
-		marginTop: -7,
-		paddingVertical: 2,
+	optionsRow: {
+		flexDirection: 'row',
+		alignItems: 'center',
+		justifyContent: 'space-between',
+		marginTop: -4,
+		marginBottom: 6,
+	},
+	rememberButton: {
+		flexDirection: 'row',
+		alignItems: 'center',
+		gap: 8,
+		minHeight: 24,
+	},
+	checkbox: {
+		width: 18,
+		height: 18,
+		borderWidth: 1,
+		borderColor: '#94A3B8',
+		borderRadius: 4,
+		alignItems: 'center',
+		justifyContent: 'center',
+		backgroundColor: '#FFFFFF',
+	},
+	checkboxChecked: {
+		borderColor: '#1D4ED8',
+		backgroundColor: '#1D4ED8',
+	},
+	checkmark: {
+		color: '#FFFFFF',
+		fontSize: 12,
+		lineHeight: 14,
+		fontWeight: '700',
+	},
+	rememberText: {
+		color: '#475569',
+		fontSize: 14,
 	},
 	forgotText: {
-		color: '#24745D',
-		fontSize: 13,
+		color: '#1D4ED8',
+		fontSize: 14,
 		fontWeight: '700',
 	},
 	message: {
-		color: '#8C5D29',
+		color: '#B45309',
 		fontSize: 13,
 		lineHeight: 18,
 		marginTop: -8,
 	},
 	submitButton: {
-		minHeight: 56,
-		borderRadius: 14,
-		backgroundColor: '#176B54',
+		height: 50,
+		borderRadius: 10,
+		backgroundColor: '#1D4ED8',
 		alignItems: 'center',
 		justifyContent: 'center',
-		flexDirection: 'row',
-		gap: 10,
-		marginTop: 1,
+		marginTop: 6,
 	},
 	pressed: {
 		opacity: 0.86,
@@ -102,11 +144,6 @@ const styles = StyleSheet.create({
 	submitText: {
 		color: '#FFFFFF',
 		fontSize: 16,
-		fontWeight: '700',
-	},
-	submitArrow: {
-		color: '#C8F07B',
-		fontSize: 20,
-		lineHeight: 22,
+		fontWeight: '600',
 	},
 });

@@ -9,7 +9,7 @@ export default function App() {
 
   return (
     <View style={styles.container}>
-      <StatusBar style={screen === 'welcome' ? 'light' : 'dark'} />
+      <StatusBar style="light" />
       {screen === 'welcome' ? (
         <WelcomeScreen onContinue={() => setScreen('login')} />
       ) : (
