@@ -1,11 +1,20 @@
 import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import { useState } from 'react';
+import { StyleSheet, View } from 'react-native';
+import LoginScreen from './src/modules/auth/screens/LoginScreen';
+import WelcomeScreen from './src/modules/auth/screens/WelcomeScreen';
 
 export default function App() {
+  const [screen, setScreen] = useState('welcome');
+
   return (
     <View style={styles.container}>
-      <Text>Open up App.js to start working on your app!</Text>
-      <StatusBar style="auto" />
+      <StatusBar style={screen === 'welcome' ? 'light' : 'dark'} />
+      {screen === 'welcome' ? (
+        <WelcomeScreen onContinue={() => setScreen('login')} />
+      ) : (
+        <LoginScreen onBack={() => setScreen('welcome')} />
+      )}
     </View>
   );
 }
@@ -13,8 +22,6 @@ export default function App() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
+    backgroundColor: '#F5F7F1',
   },
 });
