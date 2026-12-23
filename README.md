@@ -79,3 +79,5 @@ The same commands can be run from their package folders:
 - `apps/clientside/mobile`: `npm run mobile`
 - `apps/server`: `npm run server`
 - `apps/clientside/web`: `npm run web`
+
+run seed :- npm run seed
