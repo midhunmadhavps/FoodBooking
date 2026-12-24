@@ -60,6 +60,13 @@ async function seedDatabase() {
         // 3. Seed customers
         const customers = [
             [
+                'Midhun',
+                'midhun@gmail.com',
+                null,
+                null,
+                null,
+            ],
+            [
                 'John Smith',
                 'john@example.com',
                 '+1 555 0101',

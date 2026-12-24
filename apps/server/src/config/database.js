@@ -9,11 +9,6 @@ const requiredSettings = [
 ];
 
 const tableRenames = [
-    ['fb_employee', 'fb_employee'],
-    ['fb_employee_group', 'fb_employee_group'],
-    ['fb_privileged_action', 'fb_privileged_action'],
-    ['fb_privileged_employee_group', 'fb_privileged_employee_group'],
-    ['fb_privileged_employee_group_users', 'fb_privileged_employee_group_users'],
     ['fb_clients', 'fb_customers'],
 ];
 
