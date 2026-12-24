@@ -33,7 +33,7 @@ async function seedDatabase() {
         const passwordHash = await bcrypt.hash(adminPassword, 12);
 
         await pool.execute(
-            `INSERT INTO dj_employee (email, password_hash)
+            `INSERT INTO fb_employee (email, password_hash)
              VALUES (?, ?)
              ON DUPLICATE KEY UPDATE email = VALUES(email)`,
             [adminEmail, passwordHash]
@@ -48,7 +48,7 @@ async function seedDatabase() {
 
         for (const [groupName, description] of groups) {
             await pool.execute(
-                `INSERT INTO dj_employee_group
+                `INSERT INTO fb_employee_group
                     (group_name, description)
                  VALUES (?, ?)
                  ON DUPLICATE KEY UPDATE
@@ -57,8 +57,8 @@ async function seedDatabase() {
             );
         }
 
-        // 3. Seed clients
-        const clients = [
+        // 3. Seed customers
+        const customers = [
             [
                 'John Smith',
                 'john@example.com',
@@ -82,9 +82,9 @@ async function seedDatabase() {
             ],
         ];
 
-        for (const client of clients) {
+        for (const customer of customers) {
             await pool.execute(
-                `INSERT INTO dj_clients
+                `INSERT INTO fb_customers
                     (client_name, email, phone, company_name, address)
                  VALUES (?, ?, ?, ?, ?)
                  ON DUPLICATE KEY UPDATE
@@ -92,13 +92,13 @@ async function seedDatabase() {
                     phone = VALUES(phone),
                     company_name = VALUES(company_name),
                     address = VALUES(address)`,
-                client
+                customer
             );
         }
 
         console.log('Employee seeded successfully.');
         console.log('Employee groups seeded successfully.');
-        console.log('Clients seeded successfully.');
+        console.log('Customers seeded successfully.');
         console.log('Database seeding completed.');
 
     } catch (error) {

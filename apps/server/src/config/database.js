@@ -1,11 +1,20 @@
-
 const mysql = require('mysql2/promise');
+const { tableStatements } = require('./database_schema');
 
 const requiredSettings = [
     'MYSQL_HOST',
     'MYSQL_DATABASE',
     'MYSQL_USER',
     'MYSQL_PASSWORD',
+];
+
+const tableRenames = [
+    ['fb_employee', 'fb_employee'],
+    ['fb_employee_group', 'fb_employee_group'],
+    ['fb_privileged_action', 'fb_privileged_action'],
+    ['fb_privileged_employee_group', 'fb_privileged_employee_group'],
+    ['fb_privileged_employee_group_users', 'fb_privileged_employee_group_users'],
+    ['fb_clients', 'fb_customers'],
 ];
 
 const mysqlConfig = {
@@ -23,89 +32,32 @@ const pool = mysql.createPool({
     queueLimit: 0,
 });
 
-const tableStatements = [
+async function renameLegacyTables(connection) {
+    for (const [oldName, newName] of tableRenames) {
+        const [oldRows] = await connection.query(
+            'SELECT 1 FROM information_schema.tables WHERE table_schema = ? AND table_name = ?',
+            [process.env.MYSQL_DATABASE, oldName]
+        );
 
-    // 1. Employee
-    `CREATE TABLE IF NOT EXISTS dj_employee (
-        employee_id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
-        email VARCHAR(254) NOT NULL,
-        password_hash VARCHAR(255) NOT NULL,
-        created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-        updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-        PRIMARY KEY (employee_id),
-        UNIQUE KEY uq_dj_employee_email (email)
-    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`,
+        if (oldRows.length === 0) {
+            continue;
+        }
 
-    // 2. Employee Groups
-    `CREATE TABLE IF NOT EXISTS dj_employee_group (
-        id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
-        group_name VARCHAR(150) NOT NULL,
-        description VARCHAR(500) NULL,
-        is_active BOOLEAN NOT NULL DEFAULT TRUE,
-        created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-        updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-        PRIMARY KEY (id),
-        UNIQUE KEY uq_dj_employee_group_name (group_name)
-    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`,
+        const [newRows] = await connection.query(
+            'SELECT 1 FROM information_schema.tables WHERE table_schema = ? AND table_name = ?',
+            [process.env.MYSQL_DATABASE, newName]
+        );
 
-    // 3. Privileged Actions
-    `CREATE TABLE IF NOT EXISTS dj_privileged_action (
-        id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
-        action_code VARCHAR(120) NOT NULL,
-        admin_user BIGINT UNSIGNED NULL,
-        user_level VARCHAR(100) NULL,
-        created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-        PRIMARY KEY (id),
-        UNIQUE KEY uq_dj_privileged_action_code (action_code)
-    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`,
+        if (newRows.length > 0) {
+            throw new Error(
+                `Cannot rename ${oldName}: ${newName} already exists.`
+            );
+        }
 
-    // 4. Customer Group Action Mapping
-    `CREATE TABLE IF NOT EXISTS dj_privileged_employee_group (
-        id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
-        action_id BIGINT UNSIGNED NOT NULL,
-        customer_group_id BIGINT UNSIGNED NOT NULL,
-        customer_group VARCHAR(150) NOT NULL,
-        created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-        PRIMARY KEY (id),
-        UNIQUE KEY uq_dj_privileged_customer_group_action
-            (action_id, customer_group_id),
-        CONSTRAINT fk_dj_privileged_group_action
-            FOREIGN KEY (action_id)
-            REFERENCES dj_privileged_action (id)
-            ON DELETE CASCADE
-    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`,
-
-    // 5. Customer Action Mapping
-    `CREATE TABLE IF NOT EXISTS dj_privileged_employee_group_users (
-        id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
-        action_id BIGINT UNSIGNED NOT NULL,
-        customer_id BIGINT UNSIGNED NOT NULL,
-        created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-        PRIMARY KEY (id),
-        UNIQUE KEY uq_dj_privileged_customer_action
-            (action_id, customer_id),
-        CONSTRAINT fk_dj_privileged_user_action
-            FOREIGN KEY (action_id)
-            REFERENCES dj_privileged_action (id)
-            ON DELETE CASCADE
-    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`,
-
-    // 6. Clients
-    `CREATE TABLE IF NOT EXISTS dj_clients (
-        client_id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
-        client_name VARCHAR(150) NOT NULL,
-        email VARCHAR(254) NOT NULL,
-        phone VARCHAR(20) NULL,
-        company_name VARCHAR(150) NULL,
-        address TEXT NULL,
-        is_active BOOLEAN NOT NULL DEFAULT TRUE,
-        created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-        updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-        PRIMARY KEY (client_id),
-        UNIQUE KEY uq_dj_clients_email (email),
-        KEY idx_dj_clients_name (client_name)
-    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`,
-];
+        await connection.query('RENAME TABLE ?? TO ??', [oldName, newName]);
+        console.log(`Renamed table ${oldName} to ${newName}.`);
+    }
+}
 
 async function initializeDatabase() {
     const missingSettings = requiredSettings.filter(
@@ -133,9 +85,13 @@ async function initializeDatabase() {
     const connection = await pool.getConnection();
 
     try {
+        await renameLegacyTables(connection);
+
         for (const statement of tableStatements) {
             await connection.query(statement);
         }
+
+        await connection.query('DROP TABLE IF EXISTS fb_employee_session');
 
         console.log('Database initialized successfully.');
     } finally {
