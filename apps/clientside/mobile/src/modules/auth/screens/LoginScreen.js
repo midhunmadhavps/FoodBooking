@@ -1,7 +1,19 @@
-import { KeyboardAvoidingView, Platform, Pressable, SafeAreaView, ScrollView, StyleSheet, Text, View } from 'react-native';
+import {
+	Image,
+	KeyboardAvoidingView,
+	Platform,
+	SafeAreaView,
+	ScrollView,
+	StyleSheet,
+	Text,
+	View,
+} from 'react-native';
+import { LinearGradient } from 'expo-linear-gradient';
 import LoginForm from '../components/LoginForm';
 
-export default function LoginScreen({ navigation }) {
+const loginBurgers = require('../../../../assets/login-burgers.png');
+
+export default function LoginScreen() {
 	return (
 		<SafeAreaView style={styles.safeArea}>
 			<KeyboardAvoidingView
@@ -14,38 +26,24 @@ export default function LoginScreen({ navigation }) {
 					showsVerticalScrollIndicator={false}
 				>
 					<View style={styles.screen}>
-						<View style={styles.hero}>
-							<View style={styles.brandRow}>
-								<View style={styles.brand}>
-									<View style={styles.brandMark}>
-										<View style={styles.peopleIcon}>
-											<View style={styles.personHead} />
-											<View style={styles.personBody} />
-											<View style={styles.personHeadSide} />
-											<View style={styles.personBodySide} />
-										</View>
-									</View>
-									<Text style={styles.brandName}>DJ SOLUTIONS</Text>
-								</View>
-								<Pressable
-									accessibilityRole="button"
-									accessibilityLabel="Back to welcome"
-									style={styles.backButton}
-									onPress={() => navigation.goBack()}
-								>
-									<Text style={styles.backButtonText}>Back</Text>
-								</Pressable>
-							</View>
-							<Text style={styles.heroTitle}>Sign in to continue</Text>
+						<LinearGradient
+							colors={['#FB6065', '#EF1E34', '#EA0E21']}
+							locations={[0, 0.7, 1]}
+							start={{ x: 0, y: 0 }}
+							end={{ x: 0, y: 1 }}
+							style={styles.gradient}
+						/>
+						<Image
+							accessible={false}
+							source={loginBurgers}
+							resizeMode="stretch"
+							style={styles.burgerPhoto}
+						/>
+						<View style={styles.header}>
+							<Text style={styles.brandName}>Foodgo</Text>
+							<Text style={styles.subtitle}>Welcome back! Log in to continue</Text>
 						</View>
-
-						<View style={styles.body}>
-							<View style={styles.heading}>
-								<Text style={styles.title}>Welcome back</Text>
-								<Text style={styles.subtitle}>Sign in to your admin account</Text>
-							</View>
-							<LoginForm />
-						</View>
+						<LoginForm />
 					</View>
 				</ScrollView>
 			</KeyboardAvoidingView>
@@ -56,136 +54,54 @@ export default function LoginScreen({ navigation }) {
 const styles = StyleSheet.create({
 	safeArea: {
 		flex: 1,
-		backgroundColor: '#1D4ED8',
+		backgroundColor: '#EF2A39',
 	},
 	keyboardView: {
 		flex: 1,
 	},
 	content: {
 		flexGrow: 1,
-		backgroundColor: '#FFFFFF',
 	},
 	screen: {
-		width: '100%',
-		maxWidth: 430,
-		alignSelf: 'center',
-		flex: 1,
-		backgroundColor: '#FFFFFF',
-	},
-	hero: {
-		height: 260,
-		paddingHorizontal: 28,
-		paddingTop: 48,
-		backgroundColor: '#1D4ED8',
-		borderBottomLeftRadius: 32,
-		borderBottomRightRadius: 32,
-	},
-	brandRow: {
-		flexDirection: 'row',
-		alignItems: 'center',
-		justifyContent: 'space-between',
-	},
-	brand: {
-		flexDirection: 'row',
-		alignItems: 'center',
-		gap: 10,
-	},
-	backButton: {
-		minHeight: 36,
-		justifyContent: 'center',
-		paddingHorizontal: 10,
-	},
-	backButtonText: {
-		color: '#FFFFFF',
-		fontSize: 14,
-		fontWeight: '600',
-	},
-	brandMark: {
-		width: 36,
-		height: 36,
-		borderRadius: 10,
-		backgroundColor: '#FFFFFF',
-		alignItems: 'center',
-		justifyContent: 'center',
-	},
-	peopleIcon: {
-		width: 21,
-		height: 21,
 		position: 'relative',
+		flex: 1,
+		width: '100%',
+		maxWidth: 375,
+		minHeight: 812,
+		alignSelf: 'center',
+		overflow: 'hidden',
+		borderRadius: 30,
+		paddingTop: 40,
+		paddingHorizontal: 16,
+		paddingBottom: 24,
+		gap: 20,
+		backgroundColor: '#EA0E21',
 	},
-	personHead: {
-		position: 'absolute',
-		top: 1,
-		left: 3,
-		width: 7,
-		height: 7,
-		borderRadius: 4,
-		backgroundColor: '#1D4ED8',
+	gradient: {
+		...StyleSheet.absoluteFillObject,
 	},
-	personBody: {
+	burgerPhoto: {
 		position: 'absolute',
+		right: 0,
+		bottom: 0,
 		left: 0,
-		bottom: 1,
-		width: 13,
-		height: 7,
-		borderWidth: 2,
-		borderBottomWidth: 0,
-		borderColor: '#1D4ED8',
-		borderTopLeftRadius: 8,
-		borderTopRightRadius: 8,
+		width: '100%',
+		height: 244,
 	},
-	personHeadSide: {
-		position: 'absolute',
-		top: 3,
-		right: 0,
-		width: 6,
-		height: 6,
-		borderRadius: 3,
-		backgroundColor: '#1D4ED8',
-	},
-	personBodySide: {
-		position: 'absolute',
-		right: 0,
-		bottom: 1,
-		width: 8,
-		height: 6,
-		borderWidth: 2,
-		borderBottomWidth: 0,
-		borderColor: '#1D4ED8',
-		borderTopLeftRadius: 6,
-		borderTopRightRadius: 6,
+	header: {
+		gap: 8,
+		marginBottom: 113,
 	},
 	brandName: {
 		color: '#FFFFFF',
-		fontSize: 20,
-		fontWeight: '700',
-	},
-	heroTitle: {
-		marginTop: 36,
-		color: '#FFFFFF',
-		fontSize: 30,
-		lineHeight: 36,
-		fontWeight: '700',
-	},
-	body: {
-		flex: 1,
-		paddingHorizontal: 28,
-		paddingTop: 32,
-		paddingBottom: 28,
-	},
-	heading: {
-		marginBottom: 28,
-	},
-	title: {
-		color: '#0F172A',
-		fontSize: 28,
-		lineHeight: 34,
-		fontWeight: '700',
+		fontFamily: 'Lobster_400Regular',
+		fontSize: 48,
+		lineHeight: 58,
 	},
 	subtitle: {
-		color: '#475569',
-		fontSize: 15,
-		lineHeight: 21,
-		marginTop: 8,
+		color: '#FFFFFF',
+		fontFamily: 'Poppins_400Regular',
+		fontSize: 18,
+		lineHeight: 26,
 	},
 });

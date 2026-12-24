@@ -19,7 +19,7 @@ export default function AuthInput({
 				autoCorrect={false}
 				keyboardType={keyboardType}
 				placeholder={placeholder}
-				placeholderTextColor="#8A958D"
+				placeholderTextColor="#A9A1A1"
 				returnKeyType="next"
 				secureTextEntry={secureTextEntry}
 				style={styles.input}
@@ -36,18 +36,17 @@ const styles = StyleSheet.create({
 		gap: 6,
 	},
 	label: {
-		color: '#0F172A',
+		color: '#FFFFFF',
+		fontFamily: 'Poppins_500Medium',
 		fontSize: 14,
-		fontWeight: '700',
 	},
 	input: {
-		height: 48,
-		borderWidth: 1,
-		borderColor: '#94A3B8',
-		borderRadius: 10,
-		paddingHorizontal: 14,
-		color: '#0F172A',
+		height: 52,
+		borderRadius: 16,
+		paddingHorizontal: 16,
+		color: '#3C2F2F',
 		backgroundColor: '#FFFFFF',
-		fontSize: 15,
+		fontFamily: 'Poppins_400Regular',
+		fontSize: 14,
 	},
 });

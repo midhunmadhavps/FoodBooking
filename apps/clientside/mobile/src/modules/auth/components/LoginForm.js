@@ -5,7 +5,6 @@ import AuthInput from './AuthInput';
 export default function LoginForm() {
 	const [email, setEmail] = useState('');
 	const [password, setPassword] = useState('');
-	const [rememberMe, setRememberMe] = useState(false);
 	const [message, setMessage] = useState('');
 
 	const handleSubmit = () => {
@@ -24,126 +23,111 @@ export default function LoginForm() {
 
 	return (
 		<View style={styles.form}>
-			<AuthInput
-				autoCapitalize="none"
-				keyboardType="email-address"
-				label="Email address"
-				placeholder="name@company.com"
-				textContentType="emailAddress"
-				value={email}
-				onChangeText={(value) => {
-					setEmail(value);
-					setMessage('');
-				}}
-			/>
-			<AuthInput
-				label="Password"
-				placeholder="Enter your password"
-				secureTextEntry
-				textContentType="password"
-				value={password}
-				onChangeText={(value) => {
-					setPassword(value);
-					setMessage('');
-				}}
-			/>
-			<View style={styles.optionsRow}>
-				<Pressable
-					accessibilityRole="checkbox"
-					accessibilityState={{ checked: rememberMe }}
-					style={styles.rememberButton}
-					onPress={() => setRememberMe((checked) => !checked)}
-				>
-					<View style={[styles.checkbox, rememberMe && styles.checkboxChecked]}>
-						{rememberMe ? <Text style={styles.checkmark}>✓</Text> : null}
-					</View>
-					<Text style={styles.rememberText}>Remember me</Text>
-				</Pressable>
-				<Pressable
-					accessibilityRole="button"
-					onPress={() => setMessage('Password recovery will be available soon.')}
-				>
-					<Text style={styles.forgotText}>Forgot password?</Text>
-				</Pressable>
+			<View style={styles.fields}>
+				<AuthInput
+					autoCapitalize="none"
+					keyboardType="email-address"
+					label="Email"
+					placeholder="you@example.com"
+					textContentType="emailAddress"
+					value={email}
+					onChangeText={(value) => {
+						setEmail(value);
+						setMessage('');
+					}}
+				/>
+				<AuthInput
+					label="Password"
+					placeholder="Enter your password"
+					secureTextEntry
+					textContentType="password"
+					value={password}
+					onChangeText={(value) => {
+						setPassword(value);
+						setMessage('');
+					}}
+				/>
 			</View>
+			<Pressable
+				accessibilityRole="button"
+				style={styles.forgotButton}
+				onPress={() => setMessage('Password recovery will be available soon.')}
+			>
+				<Text style={styles.forgotText}>Forgot password?</Text>
+			</Pressable>
 			{message ? <Text style={styles.message}>{message}</Text> : null}
 			<Pressable
 				accessibilityRole="button"
 				style={({ pressed }) => [styles.submitButton, pressed && styles.pressed]}
 				onPress={handleSubmit}
 			>
-				<Text style={styles.submitText}>Sign in</Text>
+				<Text style={styles.submitText}>Log in</Text>
 			</Pressable>
+			<View style={styles.registerRow}>
+				<Text style={styles.registerPrompt}>Don&apos;t have an account? </Text>
+				<Pressable
+					accessibilityRole="button"
+					onPress={() => setMessage('Registration will be available soon.')}
+				>
+					<Text style={styles.registerLink}>Register</Text>
+				</Pressable>
+			</View>
 		</View>
 	);
 }
 
 const styles = StyleSheet.create({
 	form: {
-		gap: 18,
-	},
-	optionsRow: {
-		flexDirection: 'row',
-		alignItems: 'center',
-		justifyContent: 'space-between',
-		marginTop: -4,
-		marginBottom: 6,
-	},
-	rememberButton: {
-		flexDirection: 'row',
-		alignItems: 'center',
 		gap: 8,
-		minHeight: 24,
 	},
-	checkbox: {
-		width: 18,
-		height: 18,
-		borderWidth: 1,
-		borderColor: '#94A3B8',
-		borderRadius: 4,
+	fields: {
+		gap: 12,
+	},
+	forgotButton: {
+		alignSelf: 'flex-end',
+		minHeight: 20,
+		justifyContent: 'center',
+	},
+	forgotText: {
+		color: '#FFFFFF',
+		fontFamily: 'Poppins_500Medium',
+		fontSize: 13,
+	},
+	message: {
+		color: '#FFFFFF',
+		fontFamily: 'Poppins_400Regular',
+		fontSize: 13,
+		lineHeight: 18,
+	},
+	submitButton: {
+		height: 56,
+		borderRadius: 28,
 		alignItems: 'center',
 		justifyContent: 'center',
 		backgroundColor: '#FFFFFF',
 	},
-	checkboxChecked: {
-		borderColor: '#1D4ED8',
-		backgroundColor: '#1D4ED8',
+	submitText: {
+		color: '#EF2A39',
+		fontFamily: 'Poppins_600SemiBold',
+		fontSize: 16,
 	},
-	checkmark: {
-		color: '#FFFFFF',
-		fontSize: 12,
-		lineHeight: 14,
-		fontWeight: '700',
-	},
-	rememberText: {
-		color: '#475569',
-		fontSize: 14,
-	},
-	forgotText: {
-		color: '#1D4ED8',
-		fontSize: 14,
-		fontWeight: '700',
-	},
-	message: {
-		color: '#B45309',
-		fontSize: 13,
-		lineHeight: 18,
-		marginTop: -8,
-	},
-	submitButton: {
-		height: 50,
-		borderRadius: 10,
-		backgroundColor: '#1D4ED8',
-		alignItems: 'center',
+	registerRow: {
+		flexDirection: 'row',
 		justifyContent: 'center',
-		marginTop: 6,
+		alignItems: 'center',
+		minHeight: 28,
+	},
+	registerPrompt: {
+		color: '#FFFFFF',
+		fontFamily: 'Poppins_400Regular',
+		fontSize: 13,
+	},
+	registerLink: {
+		color: '#FFFFFF',
+		fontFamily: 'Poppins_700Bold',
+		fontSize: 13,
 	},
 	pressed: {
-		opacity: 0.86,
-	},
-	submitText: {
-		color: '#FFFFFF',
-		fontSize: 16,
-		fontWeight: '600',
+		opacity: 0.84,
 	},
 });
