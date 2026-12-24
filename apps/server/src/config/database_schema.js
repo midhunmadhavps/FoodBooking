@@ -79,6 +79,26 @@ const tableStatements = [
         UNIQUE KEY uq_fb_customers_email (email),
         KEY idx_fb_customers_name (client_name)
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`,
+
+    // 7. Food Types
+    `CREATE TABLE IF NOT EXISTS fb_foodtype (
+        id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+        name VARCHAR(50) NOT NULL,
+        PRIMARY KEY (id),
+        UNIQUE KEY uq_fb_foodtype_name (name)
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`,
+
+    // 8. Food Menu
+    `CREATE TABLE IF NOT EXISTS fb_foodmenu (
+        id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+        name VARCHAR(150) NOT NULL,
+        foodcategory_id BIGINT UNSIGNED NOT NULL,
+        PRIMARY KEY (id),
+        UNIQUE KEY uq_fb_foodmenu_name (name),
+        CONSTRAINT fk_fb_foodmenu_category
+            FOREIGN KEY (foodcategory_id)
+            REFERENCES fb_foodtype (id)
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci`,
 ];
 
 module.exports = {

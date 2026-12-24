@@ -59,6 +59,38 @@ async function renameLegacyTables(connection) {
     }
 }
 
+async function migrateFoodMenuCategory(connection) {
+    const [columnRows] = await connection.query(
+        `SELECT 1 FROM information_schema.columns
+         WHERE table_schema = ? AND table_name = 'fb_foodmenu'
+         AND column_name = 'foodcategory_id'`,
+        [process.env.MYSQL_DATABASE]
+    );
+
+    if (columnRows.length === 0) {
+        await connection.query(
+            'ALTER TABLE fb_foodmenu ADD COLUMN foodcategory_id BIGINT UNSIGNED NULL'
+        );
+    }
+
+    const [constraintRows] = await connection.query(
+        `SELECT 1 FROM information_schema.table_constraints
+         WHERE table_schema = ? AND table_name = 'fb_foodmenu'
+         AND constraint_name = 'fk_fb_foodmenu_category'
+         AND constraint_type = 'FOREIGN KEY'`,
+        [process.env.MYSQL_DATABASE]
+    );
+
+    if (constraintRows.length === 0) {
+        await connection.query(
+            `ALTER TABLE fb_foodmenu
+             ADD CONSTRAINT fk_fb_foodmenu_category
+             FOREIGN KEY (foodcategory_id)
+             REFERENCES fb_foodtype (id)`
+        );
+    }
+}
+
 async function initializeDatabase() {
     const missingSettings = requiredSettings.filter(
         (setting) => !process.env[setting]
@@ -90,6 +122,8 @@ async function initializeDatabase() {
         for (const statement of tableStatements) {
             await connection.query(statement);
         }
+
+        await migrateFoodMenuCategory(connection);
 
         await connection.query('DROP TABLE IF EXISTS fb_employee_session');
 

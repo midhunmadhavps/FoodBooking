@@ -96,9 +96,50 @@ async function seedDatabase() {
             );
         }
 
+        // 4. Seed food types
+        const foodTypes = ['Veg', 'Non-Veg'];
+        const foodTypeIds = {};
+
+        for (const foodType of foodTypes) {
+            await pool.execute(
+                `INSERT INTO fb_foodtype (name)
+                 VALUES (?)
+                 ON DUPLICATE KEY UPDATE name = VALUES(name)`,
+                [foodType]
+            );
+
+            const [rows] = await pool.execute(
+                'SELECT id FROM fb_foodtype WHERE name = ?',
+                [foodType]
+            );
+            foodTypeIds[foodType] = rows[0].id;
+        }
+
+        // 5. Seed food menu
+        const foodItems = [
+            ['Margherita Pizza', 'Veg'],
+            ['Paneer Tikka', 'Veg'],
+            ['Veg Fried Rice', 'Veg'],
+            ['Chicken Burger', 'Non-Veg'],
+            ['Chicken Biryani', 'Non-Veg'],
+            ['Pasta Alfredo', 'Veg'],
+        ];
+
+        for (const [foodName, foodType] of foodItems) {
+            await pool.execute(
+                `INSERT INTO fb_foodmenu (name, foodcategory_id)
+                 VALUES (?, ?)
+                 ON DUPLICATE KEY UPDATE
+                    foodcategory_id = VALUES(foodcategory_id)`,
+                [foodName, foodTypeIds[foodType]]
+            );
+        }
+
         console.log('Employee seeded successfully.');
         console.log('Employee groups seeded successfully.');
         console.log('Customers seeded successfully.');
+        console.log('Food types seeded successfully.');
+        console.log('Food menu seeded successfully.');
         console.log('Database seeding completed.');
 
     } catch (error) {
