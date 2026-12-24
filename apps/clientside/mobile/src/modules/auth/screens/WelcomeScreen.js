@@ -13,7 +13,7 @@ function BrandMark() {
 	);
 }
 
-export default function WelcomeScreen({ onContinue }) {
+export default function WelcomeScreen({ navigation }) {
 	return (
 		<SafeAreaView style={styles.safeArea}>
 			<ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
@@ -32,14 +32,14 @@ export default function WelcomeScreen({ onContinue }) {
 						<Pressable
 							accessibilityRole="button"
 							style={({ pressed }) => [styles.primaryButton, pressed && styles.pressed]}
-							onPress={onContinue}
+							onPress={() => navigation.navigate('Login')}
 						>
 							<Text style={styles.primaryButtonText}>Get started</Text>
 						</Pressable>
 						<Pressable
 							accessibilityRole="button"
 							style={({ pressed }) => [styles.secondaryButton, pressed && styles.pressed]}
-							onPress={onContinue}
+							onPress={() => navigation.navigate('Login')}
 						>
 							<Text style={styles.secondaryButtonText}>I already have an account</Text>
 						</Pressable>

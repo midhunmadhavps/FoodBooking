@@ -1,7 +1,7 @@
-import { KeyboardAvoidingView, Platform, SafeAreaView, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { KeyboardAvoidingView, Platform, Pressable, SafeAreaView, ScrollView, StyleSheet, Text, View } from 'react-native';
 import LoginForm from '../components/LoginForm';
 
-export default function LoginScreen() {
+export default function LoginScreen({ navigation }) {
 	return (
 		<SafeAreaView style={styles.safeArea}>
 			<KeyboardAvoidingView
@@ -16,15 +16,25 @@ export default function LoginScreen() {
 					<View style={styles.screen}>
 						<View style={styles.hero}>
 							<View style={styles.brandRow}>
-								<View style={styles.brandMark}>
-									<View style={styles.peopleIcon}>
-										<View style={styles.personHead} />
-										<View style={styles.personBody} />
-										<View style={styles.personHeadSide} />
-										<View style={styles.personBodySide} />
+								<View style={styles.brand}>
+									<View style={styles.brandMark}>
+										<View style={styles.peopleIcon}>
+											<View style={styles.personHead} />
+											<View style={styles.personBody} />
+											<View style={styles.personHeadSide} />
+											<View style={styles.personBodySide} />
+										</View>
 									</View>
+									<Text style={styles.brandName}>DJ SOLUTIONS</Text>
 								</View>
-								<Text style={styles.brandName}>DJ SOLUTIONS</Text>
+								<Pressable
+									accessibilityRole="button"
+									accessibilityLabel="Back to welcome"
+									style={styles.backButton}
+									onPress={() => navigation.goBack()}
+								>
+									<Text style={styles.backButtonText}>Back</Text>
+								</Pressable>
 							</View>
 							<Text style={styles.heroTitle}>Sign in to continue</Text>
 						</View>
@@ -73,7 +83,22 @@ const styles = StyleSheet.create({
 	brandRow: {
 		flexDirection: 'row',
 		alignItems: 'center',
+		justifyContent: 'space-between',
+	},
+	brand: {
+		flexDirection: 'row',
+		alignItems: 'center',
 		gap: 10,
+	},
+	backButton: {
+		minHeight: 36,
+		justifyContent: 'center',
+		paddingHorizontal: 10,
+	},
+	backButtonText: {
+		color: '#FFFFFF',
+		fontSize: 14,
+		fontWeight: '600',
 	},
 	brandMark: {
 		width: 36,
